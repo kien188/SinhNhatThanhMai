@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Bí mật </title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* ===== PHẦN 1: NÚT BẤM TRỐN TRÁNH ===== */
+        #section1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            overflow: hidden;
+        }
+
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.6;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .button-container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        .playful-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            margin-bottom: 40px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        #dodgeButton {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            padding: 20px 60px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #333;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            position: absolute;
+            transform: translate(-50%, -50%);
+        }
+
+        #dodgeButton:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        /* ===== PHẦN 2: CHÚC MỪNG SINH NHẬT ===== */
+        #section2 {
+            display: none;
+            min-height: 100vh;
+            position: relative;
+            background: #0f0c29;
+            background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+            overflow: hidden;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .birthday-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #f0f;
+            animation: confetti-fall 4s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .birthday-cake {
+            font-size: 120px;
+            margin-bottom: 40px;
+            animation: cakeBounce 2s infinite;
+        }
+
+        @keyframes cakeBounce {
+            0%, 100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+        }
+
+        .birthday-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f, #4ecdc4, #a29bfe);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            margin-bottom: 30px;
+            animation: gradientShift 3s ease infinite;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .birthday-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 68px;
+            color: #ffd93d;
+            text-shadow: 0 0 20px rgba(255, 217, 61, 0.8),
+                         0 0 40px rgba(255, 217, 61, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .birthday-date {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 36px;
+            color: #fff;
+            margin-bottom: 50px;
+            opacity: 0.95;
+            letter-spacing: 3px;
+        }
+
+        .countdown-timer {
+            font-family: 'Playfair Display', serif;
+            font-size: 140px;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(255, 107, 107, 0.8),
+                         0 0 60px rgba(255, 107, 107, 0.5);
+            margin-bottom: 40px;
+            animation: numberPulse 1s infinite;
+        }
+
+        @keyframes numberPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        .surprise-button {
+            display: none;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 28px;
+            font-weight: 600;
+            padding: 25px 70px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+            border: 3px solid #fff;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 0 40px rgba(255, 107, 107, 0.6),
+                        0 15px 40px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+            animation: buttonGlow 2s infinite;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @keyframes buttonGlow {
+            0%, 100% {
+                box-shadow: 0 0 40px rgba(255, 107, 107, 0.6),
+                            0 15px 40px rgba(0,0,0,0.4);
+            }
+            50% {
+                box-shadow: 0 0 60px rgba(255, 107, 107, 0.9),
+                            0 15px 60px rgba(0,0,0,0.5);
+            }
+        }
+
+        .surprise-button:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, #ee5a6f, #ff6b6b);
+        }
+
+        /* ===== PHẦN 3: LỜI TỎ TÌNH ===== */
+        #section3 {
+            display: none;
+            min-height: 100vh;
+            position: relative;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffdde1 100%);
+            overflow: hidden;
+        }
+
+        .love-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 60px 40px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .floating-petals {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .petal {
+            position: absolute;
+            font-size: 35px;
+            opacity: 0.6;
+            animation: petal-fall 10s infinite ease-in-out;
+        }
+
+        @keyframes petal-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .love-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .love-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #c94b4b, #e91e63, #9c27b0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .surprise-subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            color: #e91e63;
+            opacity: 0.9;
+        }
+
+        .poem-container {
+            background: rgba(255,255,255,0.95);
+            padding: 50px 60px;
+            border-radius: 30px;
+            box-shadow: 0 25px 70px rgba(233, 30, 99, 0.3);
+            max-width: 750px;
+            margin-bottom: 40px;
+            border: 3px solid rgba(233, 30, 99, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .poem-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            line-height: 1.9;
+            color: #c94b4b;
+            text-align: center;
+            font-weight: 600;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .poem-line {
+            margin-bottom: 15px;
+            animation: fadeInUp 1s ease-out backwards;
+        }
+
+        .poem-line:nth-child(1) { animation-delay: 0.3s; }
+        .poem-line:nth-child(2) { animation-delay: 0.6s; }
+        .poem-line:nth-child(3) { animation-delay: 0.9s; }
+        .poem-line:nth-child(4) { animation-delay: 1.2s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .divider {
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #e91e63, transparent);
+            margin: 30px auto;
+        }
+
+        .love-message {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 22px;
+            line-height: 2;
+            color: #4a4a4a;
+            text-align: center;
+        }
+
+        .love-message p {
+            margin-bottom: 25px;
+            animation: fadeInUp 1s ease-out backwards;
+            animation-delay: 1.5s;
+        }
+
+        .highlight {
+            color: #c94b4b;
+            font-weight: 700;
+            font-size: 26px;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 42px;
+            color: #e91e63;
+            margin-top: 40px;
+            font-weight: 700;
+            text-align: center;
+            animation: fadeInUp 1s ease-out backwards;
+            animation-delay: 1.8s;
+        }
+
+        .heart-icon {
+            font-size: 50px;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .playful-text {
+                font-size: 32px;
+            }
+            #dodgeButton {
+                font-size: 20px;
+                padding: 15px 40px;
+            }
+            .birthday-cake {
+                font-size: 80px;
+            }
+            .birthday-title {
+                font-size: 42px;
+                letter-spacing: 2px;
+            }
+            .birthday-name {
+                font-size: 44px;
+            }
+            .birthday-date {
+                font-size: 24px;
+                letter-spacing: 2px;
+            }
+            .countdown-timer {
+                font-size: 90px;
+            }
+            .surprise-button {
+                font-size: 20px;
+                padding: 20px 50px;
+                letter-spacing: 1px;
+            }
+            .love-title {
+                font-size: 38px;
+            }
+            .surprise-subtitle {
+                font-size: 24px;
+            }
+            .poem-container {
+                padding: 35px 30px;
+                margin-bottom: 30px;
+            }
+            .poem-text {
+                font-size: 22px;
+                line-height: 1.7;
+            }
+            .love-message {
+                font-size: 18px;
+                line-height: 1.8;
+            }
+            .highlight {
+                font-size: 20px;
+            }
+            .signature {
+                font-size: 32px;
+            }
+            .heart-icon {
+                font-size: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PHẦN 1: NÚT BẤM TRỐN TRÁNH -->
+    <div id="section1">
+        <div class="floating-hearts" id="floatingHearts"></div>
+        <div class="button-container">
+            <div class="playful-text">Bấm vào nút nhé! 😊</div>
+            <button id="dodgeButton">BẤM ĐI!</button>
+        </div>
+    </div>
+
+    <!-- PHẦN 2: CHÚC MỪNG SINH NHẬT -->
+    <div id="section2">
+        <div class="stars" id="starsContainer"></div>
+        <div id="confettiContainer"></div>
+        <div class="birthday-content">
+            <div class="birthday-cake">🎂</div>
+            <div class="birthday-title">Chúc Mừng Sinh Nhật</div>
+            <div class="birthday-name">Chúc Chị xinh nhật vui vẻ nhé!</div>
+            <div class="birthday-date">🎉 29.10 🎉</div>
+            <div class="countdown-timer" id="countdown">5</div>
+            <button class="surprise-button" id="surpriseButton">BẤM ĐỂ NHẬN BẤT NGỜ</button>
+        </div>
+    </div>
+
+    <div id="section3">
+    <div class="floating-petals" id="floatingPetals"></div>
+    <div class="love-content">
+        
+        <div style="text-align: center; margin-bottom: 20px; animation: fadeInUp 1s ease-out;">
+            <img src="img/giphy.gif" 
+                 alt="Cute GIF" 
+                 style="width: 180px; height: auto; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">
+        </div>
+
+        <div class="poem-container">
+            <div class="poem-text">
+                <div class="poem-line"> Sinh nhật vui vẻ</div>
+                <div class="poem-line"> Tuổi mới may mắn, nhiệt huyết với thứ mình chọn</div>
+                <div class="poem-line"> hehehehe </div>
+                <div class="poem-line">(～￣▽￣)～</div>
+                <div class="divider"></div>
+                <div class="poem-line" style="font-size: 36px; color: #e91e63;">Sinh nhật vui vẻ nhé!</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script>
+        const today = new Date();
+const currentYear = today.getFullYear();
+const targetDate = new Date(currentYear, 9, 29); // 29/10
+
+if (!(today.getDate() === 29 && today.getMonth() === 9)) {
+
+    const diff = targetDate - today;
+    const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+
+    document.body.innerHTML = `
+        <div style="
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            background:linear-gradient(135deg,#667eea,#764ba2);
+            color:white;
+            text-align:center;
+            font-family:Arial,sans-serif;
+        ">
+            <div>
+                <h1>⏳ Chưa tới ngày mở</h1>
+                <h2>Còn ${days} ngày nữa đến 29/10 </h2>
+            </div>
+        </div>
+    `;
+
+    throw new Error("Chưa đến ngày");
+}
+        // Tạo trái tim bay
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // Tạo hoa anh đào bay
+        function createFloatingPetals() {
+            const container = document.getElementById('floatingPetals');
+            for (let i = 0; i < 30; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.textContent = '🌸';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDelay = Math.random() * 8 + 's';
+                petal.style.animationDuration = (6 + Math.random() * 6) + 's';
+                container.appendChild(petal);
+            }
+        }
+
+        // Tạo confetti
+        function createConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ffa500', '#ff69b4'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 4 + 's';
+                confetti.style.animationDuration = (3 + Math.random() * 3) + 's';
+                container.appendChild(confetti);
+            }
+        }
+
+        // Tạo sao
+        function createStars() {
+            const container = document.getElementById('starsContainer');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        // PHẦN 1: Logic nút bấm trốn tránh
+        let clickCount = 0;
+        const maxClicks = 4;
+        const button = document.getElementById('dodgeButton');
+        let buttonSize = 100;
+
+        button.style.left = '50%';
+        button.style.top = '50%';
+
+        button.addEventListener('click', function(e) {
+            clickCount++;
+            
+            if (clickCount >= maxClicks) {
+                // Chuyển sang phần 2
+                document.getElementById('section1').style.display = 'none';
+                document.getElementById('section2').style.display = 'block';
+                createStars();
+                createConfetti();
+                startCountdown();
+            } else {
+                // Thu nhỏ nút
+                buttonSize -= 15;
+                button.style.fontSize = (24 - clickCount * 4) + 'px';
+                button.style.padding = (20 - clickCount * 3) + 'px ' + (60 - clickCount * 10) + 'px';
+                
+                // Di chuyển ngẫu nhiên
+                const maxX = window.innerWidth - button.offsetWidth;
+                const maxY = window.innerHeight - button.offsetHeight;
+                
+                const randomX = Math.random() * maxX;
+                const randomY = Math.random() * maxY;
+                
+                button.style.left = randomX + 'px';
+                button.style.top = randomY + 'px';
+                button.style.transform = 'translate(0, 0)';
+            }
+        });
+
+        // PHẦN 2: Đếm ngược
+        function startCountdown() {
+            let count = 5;
+            const countdownEl = document.getElementById('countdown');
+            const surpriseBtn = document.getElementById('surpriseButton');
+            
+            const interval = setInterval(() => {
+                count--;
+                countdownEl.textContent = count;
+                
+                if (count === 0) {
+                    clearInterval(interval);
+                    countdownEl.style.display = 'none';
+                    surpriseBtn.style.display = 'block';
+                }
+            }, 1000);
+        }
+
+        // Chuyển sang phần 3
+        document.getElementById('surpriseButton').addEventListener('click', function() {
+            document.getElementById('section2').style.display = 'none';
+            document.getElementById('section3').style.display = 'block';
+            createFloatingPetals();
+        });
+
+        // Khởi tạo
+        createFloatingHearts();
+    </script>
+</body>
+</html>
